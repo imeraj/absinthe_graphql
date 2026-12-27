@@ -3,7 +3,7 @@ import Config
 # Configure your database
 config :plate_slate, PlateSlate.Repo,
   username: "postgres",
-  password: "",
+  password: "postgres",
   hostname: "localhost",
   database: "plate_slate_dev",
   stacktrace: true,
