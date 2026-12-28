@@ -20,7 +20,7 @@ defmodule PlateSlateWeb.UserSocket do
   def id(_socket), do: nil
 
   defp build_context(params) do
-    with "Bearer " <> token <- params["Authorization"],
+    with "Bearer " <> token <- params["authorization"],
          {:ok, user} <- PlateSlateWeb.Authentication.verify(token) do
       %{current_user: user}
     else

@@ -61,7 +61,7 @@ defmodule PlateSlateWeb.Router do
               PlateSlateWeb.Graphql.Apq,
               Absinthe.Plug.DocumentProvider.Default
             ],
-            interface: :playground
+            interface: :simple
   end
 
   defdelegate pipeline(config, options \\ []), to: PlateSlateWeb.Schema
