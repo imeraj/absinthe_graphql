@@ -12,6 +12,7 @@ defmodule PlateSlateWeb.Schema do
 
   # required for directives
   import_types(Absinthe.Phoenix.Types)
+  import_directives(Absinthe.Phoenix.Types)
   @prototype_schema PlateSlateWeb.Graphql.Directives.FeatureFlagDirective
 
   #  import_types(PlateSlateWeb.Graphql.Types.Scalars.Date)

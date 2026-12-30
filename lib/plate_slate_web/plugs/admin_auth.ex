@@ -17,6 +17,7 @@ defmodule PlateSlateWeb.Plugs.AdminAuth do
         conn
         |> clear_session()
         |> Phoenix.Controller.redirect(to: "/admin/session/new")
+        |> halt()
     end
   end
 end
