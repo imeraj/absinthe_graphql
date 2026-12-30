@@ -19,7 +19,7 @@
               <li><%= link "LiveDashboard", to: Routes.live_dashboard_path(@conn, :home) %></li>
             <% end %>
           </ul>
-          <%= if @conn.assigns[:current_user] do %>
+          <%= if assigns[:current_user] || @conn.assigns[:current_user] do %>
             <li><%= link "Logout", to: Routes.session_path(@conn, :delete),
                     method: :delete,
                     class: "btn btn-danger btn-xs" %>

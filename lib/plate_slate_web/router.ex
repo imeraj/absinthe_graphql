@@ -1,24 +1,20 @@
 defmodule PlateSlateWeb.Router do
   use PlateSlateWeb, :router
 
-  alias PlateSlateWeb.Plugs.AdminAuth
-
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
     plug :fetch_live_flash
     plug :put_root_layout, {PlateSlateWeb.LayoutView, :root}
     plug :protect_from_forgery
-    plug :put_secure_browser_headers, %{"content-security-policy" => "default-src 'self'"}
+
+    plug :put_secure_browser_headers,
+         %{"content-security-policy" => "default-src 'self'; img-src 'self' data:"}
   end
 
   pipeline :api do
     plug :accepts, ["json"]
     plug PlateSlateWeb.Plugs.Context
-  end
-
-  pipeline :admin_auth do
-    plug PlateSlateWeb.Plugs.AdminAuth
   end
 
   scope "/", PlateSlateWeb do
@@ -34,9 +30,11 @@ defmodule PlateSlateWeb.Router do
   end
 
   scope "/admin", PlateSlateWeb do
-    pipe_through [:browser, AdminAuth]
+    pipe_through :browser
 
-    resources "/items", ItemController, only: [:index]
+    live_session :admin, on_mount: {PlateSlateWeb.AdminAuth, :ensure_employee} do
+      live "/items", ItemLive, :index
+    end
   end
 
   scope "/" do
